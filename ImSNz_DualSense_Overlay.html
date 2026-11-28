@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ImSNz DualSense Overlay</title>
+<style>
+  :root { --purple:#a020f0; --violet:#6f19ff; --glow:#c77dff; }
+  * { box-sizing:border-box }
+  html,body { margin:0; width:100%; height:100%; background:transparent; overflow:hidden; }
+  body { display:grid; place-items:center; font-family:Arial,Helvetica,sans-serif; }
+  .wrap { width:min(96vw,1100px); aspect-ratio: 16 / 9; display:grid; place-items:center; }
+  svg { width:100%; height:100%; overflow:visible; }
+  .shell { fill:#09090d; stroke:#842cff; stroke-width:5; filter:url(#shellGlow); }
+  .shell-inner { fill:#111018; stroke:#30213f; stroke-width:3; }
+  .grip { fill:#0b0a10; stroke:#54218f; stroke-width:3; }
+  .trim { fill:none; stroke:#a020f0; stroke-width:5; stroke-linecap:round; opacity:.85; filter:url(#softGlow); }
+  .dark-detail { fill:#17151d; stroke:#3b2850; stroke-width:2; }
+  .touch { fill:#100d18; stroke:#b04aff; stroke-width:4; filter:url(#softGlow); }
+  .touchtext { fill:#fff; font-size:49px; font-weight:900; font-style:italic; letter-spacing:2px; text-anchor:middle; paint-order:stroke; stroke:#6f19ff; stroke-width:2px; }
+  .crown { fill:#c7a6ff; stroke:#7b25ef; stroke-width:2; }
+  .button { fill:#17131f; stroke:#8d35ed; stroke-width:4; filter:url(#softGlow); transition:fill .06s,filter .06s; }
+  .button-label { fill:#e8d7ff; font-size:30px; font-weight:bold; text-anchor:middle; dominant-baseline:middle; pointer-events:none; }
+  .pressed { fill:#bd62ff !important; stroke:#f2d9ff !important; filter:url(#hotGlow) !important; }
+  .stick-ring { fill:#14111b; stroke:#8e35ef; stroke-width:5; filter:url(#softGlow); }
+  .stick { fill:#09090d; stroke:#563080; stroke-width:3; }
+  .stick-dot { fill:#21152e; stroke:#a64cff; stroke-width:2; }
+  .dpad { fill:#17131f; stroke:#9a42f2; stroke-width:3; filter:url(#softGlow); }
+  .small { fill:#191520; stroke:#7631c3; stroke-width:2; }
+  .label { fill:#b98bff; font-size:12px; font-weight:bold; letter-spacing:2px; text-anchor:middle; opacity:.75; }
+  .status { position:fixed; left:12px; bottom:10px; color:#c9a6ff; font:12px Arial,sans-serif; opacity:.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<svg viewBox="0 0 1000 560" role="img" aria-label="ImSNz black and purple DualSense controller overlay">
+<defs>
+ <filter id="shellGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="hotGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#26202f"/><stop offset=".48" stop-color="#0b0a10"/><stop offset="1" stop-color="#17111f"/></linearGradient>
+ <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9aaff"/><stop offset=".45" stop-color="#8b27ff"/><stop offset="1" stop-color="#4b0c9c"/></linearGradient>
+</defs>
+<!-- shoulder silhouette and body -->
+<path class="shell" fill="url(#bodyGrad)" d="M205 90 C250 54 350 52 414 91 L455 112 L545 112 L586 91 C650 52 750 54 795 90 L900 160 C936 185 948 228 931 271 L857 454 C840 499 799 521 754 503 L628 447 C589 430 556 423 500 423 C444 423 411 430 372 447 L246 503 C201 521 160 499 143 454 L69 271 C52 228 64 185 100 160 Z"/>
+<path class="shell-inner" d="M220 105 C278 78 355 79 411 113 L450 137 L550 137 L589 113 C645 79 722 78 780 105 L868 172 L808 426 L628 391 L372 391 L192 426 L132 172 Z"/>
+<path class="grip" d="M118 205 C90 220 93 261 111 304 L168 449 C182 484 210 494 245 476 L329 430 L282 328 L205 174 Z"/>
+<path class="grip" d="M882 205 C910 220 907 261 889 304 L832 449 C818 484 790 494 755 476 L671 430 L718 328 L795 174 Z"/>
+<path class="trim" d="M103 222 Q75 265 126 374 L174 464 M897 222 Q925 265 874 374 L826 464"/>
+<path class="trim" d="M230 111 Q300 79 391 122 M770 111 Q700 79 609 122"/>
+<!-- touchpad -->
+<path class="touch" d="M386 91 Q500 63 614 91 L636 202 Q640 230 609 239 L391 239 Q360 230 364 202 Z"/>
+<path d="M413 106 Q500 85 587 106 L601 193 L399 193 Z" fill="#170e24" opacity=".85"/>
+<path class="crown" d="M458 99 L444 75 L472 88 L487 61 L501 86 L519 61 L531 88 L558 75 L543 101 L535 109 L465 109 Z"/>
+<path d="M461 111 H540 L535 119 H466 Z" fill="url(#purpleGrad)" stroke="#d9baff" stroke-width="1.5"/>
+<text class="touchtext" x="500" y="178">ImSNz</text>
+<!-- dpad -->
+<g id="dpad">
+ <path class="dpad" data-btn="12" d="M226 178 Q226 165 239 165 H269 Q282 165 282 178 V218 H226 Z"/>
+ <path class="dpad" data-btn="13" d="M226 274 H282 V314 Q282 327 269 327 H239 Q226 327 226 314 Z"/>
+ <path class="dpad" data-btn="14" d="M180 224 Q180 211 193 211 H232 V267 H193 Q180 267 180 254 Z"/>
+ <path class="dpad" data-btn="15" d="M276 211 H315 Q328 211 328 224 V254 Q328 267 315 267 H276 Z"/>
+ <path d="M254 176 V316 M190 239 H318" stroke="#4d2b70" stroke-width="2" opacity=".5"/>
+</g>
+<!-- face buttons -->
+<g>
+ <circle class="button" data-btn="3" cx="766" cy="178" r="35"/><text class="button-label" x="766" y="179">△</text>
+ <circle class="button" data-btn="1" cx="827" cy="239" r="35"/><text class="button-label" x="827" y="240">○</text>
+ <circle class="button" data-btn="0" cx="766" cy="300" r="35"/><text class="button-label" x="766" y="301">×</text>
+ <circle class="button" data-btn="2" cx="705" cy="239" r="35"/><text class="button-label" x="705" y="240">□</text>
+</g>
+<!-- analog sticks -->
+<g>
+ <circle class="stick-ring" cx="365" cy="337" r="67"/><circle class="stick" cx="365" cy="337" r="52"/><circle class="stick-dot" cx="365" cy="337" r="34"/>
+ <circle class="stick-ring" cx="635" cy="337" r="67"/><circle class="stick" cx="635" cy="337" r="52"/><circle class="stick-dot" cx="635" cy="337" r="34"/>
+ <circle class="small" data-btn="10" cx="365" cy="337" r="12"/><circle class="small" data-btn="11" cx="635" cy="337" r="12"/>
+</g>
+<!-- share/options and system -->
+<rect class="small" data-btn="8" x="332" y="128" width="38" height="17" rx="8"/>
+<rect class="small" data-btn="9" x="630" y="128" width="38" height="17" rx="8"/>
+<rect class="small" data-btn="16" x="476" y="282" width="48" height="23" rx="11"/>
+<path d="M486 293 H514" stroke="#b98bff" stroke-width="2" stroke-linecap="round"/>
+<rect class="small" data-btn="17" x="459" y="247" width="82" height="15" rx="7"/>
+<!-- shoulder buttons -->
+<path class="button" data-btn="4" d="M174 107 Q224 74 282 85 L295 111 Q236 101 190 132 Z"/>
+<path class="button" data-btn="5" d="M826 107 Q776 74 718 85 L705 111 Q764 101 810 132 Z"/>
+<path class="button" data-btn="6" d="M120 153 Q152 117 195 112 L207 141 Q164 150 139 181 Z"/>
+<path class="button" data-btn="7" d="M880 153 Q848 117 805 112 L793 141 Q836 150 861 181 Z"/>
+<text class="label" x="500" y="525">IMSNZ • DUALSENSE INPUT DISPLAY</text>
+</svg>
+</div>
+<div class="status" id="status">Connect controller, then press any button</div>
+<script>
+(() => {
+ const status = document.getElementById('status');
+ const elements = [...document.querySelectorAll('[data-btn]')];
+ const btnMap = new Map();
+ elements.forEach(el => {
+   const i = Number(el.dataset.btn);
+   if (!btnMap.has(i)) btnMap.set(i, []);
+   btnMap.get(i).push(el);
+ });
+ let activeIndex = null;
+ function tick() {
+   const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+   let pad = null;
+   if (activeIndex !== null && pads[activeIndex] && pads[activeIndex].connected) pad = pads[activeIndex];
+   if (!pad) {
+     for (let i=0;i<pads.length;i++) if (pads[i] && pads[i].connected) { pad=pads[i]; activeIndex=i; break; }
+   }
+   if (pad) {
+     status.textContent = 'CONNECTED • ' + (pad.id || 'Controller');
+     btnMap.forEach((els, index) => {
+       const b = pad.buttons[index];
+       const pressed = !!(b && (b.pressed || b.value > 0.55));
+       els.forEach(el => el.classList.toggle('pressed', pressed));
+     });
+     // Slightly move stick centres to reflect live axes.
+     const axes = pad.axes || [];
+     const left = document.querySelectorAll('.stick-dot')[0];
+     const right = document.querySelectorAll('.stick-dot')[1];
+     if (left && axes.length >= 2) left.setAttribute('transform', `translate(${axes[0]*13} ${axes[1]*13})`);
+     if (right && axes.length >= 4) right.setAttribute('transform', `translate(${axes[2]*13} ${axes[3]*13})`);
+   } else {
+     status.textContent = 'Connect controller, then press any button';
+     elements.forEach(el => el.classList.remove('pressed'));
+   }
+   requestAnimationFrame(tick);
+ }
+ window.addEventListener('gamepadconnected', e => { activeIndex=e.gamepad.index; });
+ window.addEventListener('gamepaddisconnected', () => { activeIndex=null; });
+ tick();
+})();
+</script>
+</body>
+</html>
